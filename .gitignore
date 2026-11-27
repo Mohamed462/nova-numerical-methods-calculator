@@ -1,0 +1,9 @@
+# Assignment report artifacts — keep them local and out of GitHub.
+report/
+report_assets/
+
+# Local/editor and runtime files.
+.DS_Store
+*.log
+node_modules/
+

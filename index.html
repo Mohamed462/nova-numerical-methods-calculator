@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101817" />
+    <meta
+      name="description"
+      content="NOVA Numerical Lab — مختبر تفاعلي لتطبيق أهم الطرق العددية ومتابعة التقارب خطوة بخطوة."
+    />
+    <title>NOVA Numerical Lab | مختبر الطرق العددية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="التنقل الرئيسي">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <div class="brand-name">NOVA</div>
+            <div class="brand-subtitle">NUMERICAL LAB</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section-label">مساحتك</div>
+        <nav class="main-nav">
+          <button class="nav-item" data-view="overview" type="button">
+            <span class="nav-icon">⌂</span><span>لوحة البداية</span>
+          </button>
+          <button class="nav-item active" data-view="workspace" type="button">
+            <span class="nav-icon">∑</span><span>مختبر الحل</span>
+            <span class="nav-pulse"></span>
+          </button>
+          <button class="nav-item" data-view="guide" type="button">
+            <span class="nav-icon">◌</span><span>دليل الطرق</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-label">تصنيفات</div>
+        <div class="sidebar-categories">
+          <button class="category-link" data-filter="roots" type="button"><span class="category-dot violet"></span>جذور المعادلات<span>05</span></button>
+          <button class="category-link" data-filter="linear" type="button"><span class="category-dot cyan"></span>الأنظمة الخطية<span>03</span></button>
+          <button class="category-link" data-filter="interpolation" type="button"><span class="category-dot amber"></span>الاستيفاء<span>02</span></button>
+          <button class="category-link" data-filter="integration" type="button"><span class="category-dot pink"></span>التكامل العددي<span>03</span></button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="lab-card">
+            <div class="lab-card-orb"></div>
+            <div class="lab-card-kicker"><span class="live-dot"></span> جلسة نشطة</div>
+            <div class="lab-card-title">معمل الطرق العددية</div>
+            <div class="lab-card-meta">بياناتك لا تغادر جهازك</div>
+          </div>
+          <div class="sidebar-footnote">نسخة تعليمية · 2026</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>المعمل</span><span class="breadcrumb-slash">/</span><strong id="breadcrumbCurrent">مختبر الحل</strong></div>
+          <div class="topbar-actions">
+            <div class="system-status"><span class="live-dot"></span><span>النظام جاهز</span></div>
+            <button class="icon-button" id="themeToggle" type="button" aria-label="تغيير المظهر" title="تغيير المظهر">☼</button>
+            <button class="avatar-button" type="button" title="الملف الشخصي">م</button>
+          </div>
+        </header>
+
+        <section class="view" id="view-overview" hidden>
+          <div class="overview-hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> مرحبًا بك في NOVA</div>
+              <h1>حوّل المعادلات<br /><em>إلى فهم.</em></h1>
+              <p>مساحة ذكية لتجربة الطرق العددية، قراءة التقارب، وتوثيق كل خطوة من الحل — بوضوح يليق بالمعمل.</p>
+              <button class="primary-button hero-cta" data-go-workspace type="button"><span>ابدأ تجربة جديدة</span><span class="button-arrow">←</span></button>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-grid"></div>
+              <div class="hero-ring ring-one"></div>
+              <div class="hero-ring ring-two"></div>
+              <div class="hero-equation">f(x) = 0</div>
+              <div class="hero-node node-one">x₀</div>
+              <div class="hero-node node-two">x*</div>
+              <svg class="hero-curve" viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 237C86 229 111 211 144 157C176 105 190 70 244 62C301 54 310 124 337 132C365 141 376 79 462 31" stroke="url(#curveGradient)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M36 239H463M243 37V252" stroke="#8ca59b" stroke-opacity=".22" stroke-dasharray="4 7"/>
+                <circle cx="244" cy="62" r="8" fill="#bdf36f" fill-opacity=".2"/>
+                <circle cx="244" cy="62" r="3.5" fill="#bdf36f"/>
+                <defs><linearGradient id="curveGradient" x1="19" y1="237" x2="462" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#9D7CFF"/><stop offset=".56" stop-color="#BDF36F"/><stop offset="1" stop-color="#6CE6D3"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <div class="stats-grid overview-stats">
+            <div class="stat-card"><div class="stat-icon violet-bg">∑</div><div><div class="stat-label">طريقة متاحة</div><div class="stat-value">13</div></div><span class="stat-tag">محدثة</span></div>
+            <div class="stat-card"><div class="stat-icon cyan-bg">≈</div><div><div class="stat-label">فحص التقارب</div><div class="stat-value">100%</div></div><span class="stat-tag green">مفعل</span></div>
+            <div class="stat-card"><div class="stat-icon amber-bg">↗</div><div><div class="stat-label">تجارب سابقة</div><div class="stat-value" id="historyCountOverview">0</div></div><span class="stat-tag">محليًا</span></div>
+            <div class="stat-card"><div class="stat-icon pink-bg">◈</div><div><div class="stat-label">دقة العرض</div><div class="stat-value">10<sup>−6</sup></div></div><span class="stat-tag">افتراضي</span></div>
+          </div>
+          <div class="overview-bottom-grid">
+            <div class="overview-panel recent-panel"><div class="panel-heading"><div><span class="panel-kicker">ACTIVITY</span><h2>آخر النشاطات</h2></div><div class="panel-heading-actions"><button class="text-button" id="clearHistory" type="button">مسح السجل</button><button class="text-button" data-go-workspace type="button">فتح المعمل ←</button></div></div><div id="overviewHistory" class="history-list"></div></div>
+            <div class="overview-panel philosophy-panel"><div class="philosophy-mark">“</div><p>كل تكرار ليس مجرد رقم؛ إنه خطوة أقرب إلى الإجابة.</p><div class="philosophy-line"><span></span><small>طريقة NOVA في التعلم</small></div></div>
+          </div>
+        </section>
+
+        <section class="view active-view" id="view-workspace">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> مساحة التجربة</div>
+              <h1>مختبر الحل <span class="heading-accent">/</span> خطوة بخطوة</h1>
+              <p>اختر طريقة، أدخل مسألتك، ودع كل تكرار يحكي قصة التقارب.</p>
+            </div>
+            <div class="heading-actions"><button class="ghost-button" id="resetWorkspace" type="button">↺ <span>مسألة جديدة</span></button><span class="shortcut-hint">⌘ K</span></div>
+          </div>
+
+          <div class="stats-grid compact-stats">
+            <div class="mini-stat"><span class="mini-stat-icon">◎</span><div><small>الطريقة الحالية</small><strong id="currentMethodStat">التنصيف</strong></div></div>
+            <div class="mini-stat"><span class="mini-stat-icon cyan-icon">▦</span><div><small>التكرارات</small><strong id="iterationStat">—</strong></div></div>
+            <div class="mini-stat"><span class="mini-stat-icon amber-icon">⌁</span><div><small>الخطأ النهائي</small><strong id="errorStat">—</strong></div></div>
+            <div class="mini-stat"><span class="mini-stat-icon green-icon">✓</span><div><small>الحالة</small><strong id="statusStat">بانتظار الحل</strong></div></div>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="method-library panel-card">
+              <div class="panel-topline"><div><span class="panel-kicker">METHOD INDEX</span><h2>مكتبة الطرق</h2></div><span class="count-badge">13 طريقة</span></div>
+              <div class="method-search"><span>⌕</span><input id="methodSearch" type="search" placeholder="ابحث عن طريقة..." aria-label="البحث عن طريقة" /></div>
+              <div class="filter-pills" role="tablist" aria-label="تصنيف الطرق">
+                <button class="filter-pill active" data-filter="all" type="button">الكل</button><button class="filter-pill" data-filter="roots" type="button">جذور</button><button class="filter-pill" data-filter="linear" type="button">خطية</button><button class="filter-pill" data-filter="interpolation" type="button">استيفاء</button><button class="filter-pill" data-filter="integration" type="button">تكامل</button>
+              </div>
+              <div class="method-list" id="methodList"></div>
+              <div class="library-footer"><span class="live-dot"></span><span>تم اختيار الطريقة تلقائيًا للمسألة الحالية</span></div>
+            </section>
+
+            <section class="calculator-column">
+              <div class="calculator-card panel-card">
+                <div class="calculator-heading"><div class="method-emblem" id="methodEmblem">BR</div><div><span class="panel-kicker" id="methodCategory">ROOT FINDING · 01</span><h2 id="methodTitle">طريقة التنصيف</h2><p id="methodDescription">تحديد الجذر داخل فترة محاطة بتغير في الإشارة.</p></div><button class="info-button" id="methodInfo" type="button" title="عن الطريقة">i</button></div>
+                <div class="formula-ribbon"><span class="formula-label">FORMULA</span><code id="methodFormula">c = (a + b) / 2</code><span class="formula-status">● جاهز</span></div>
+                <form id="methodForm" class="method-form"></form>
+                <div class="form-actions"><button class="primary-button run-button" id="runCalculation" type="submit"><span class="run-icon">▶</span><span>تشغيل الحساب</span><span class="button-arrow">←</span></button><button class="secondary-button" id="loadExample" type="button">✦ تحميل مثال</button></div>
+                <div class="form-note"><span>⌁</span><span id="formNote">تأكد من وجود الجذر بين a و b، أي f(a) × f(b) &lt; 0</span></div>
+              </div>
+              <div class="tip-card"><span class="tip-icon">✦</span><div><strong>لمسة سريعة</strong><p>اضغط <kbd>Enter</kbd> من أي حقل لتشغيل المسألة مباشرة.</p></div><button id="dismissTip" type="button" aria-label="إخفاء التلميح">×</button></div>
+            </section>
+
+            <section class="results-column panel-card">
+              <div class="panel-topline result-topline"><div><span class="panel-kicker">LIVE OUTPUT</span><h2>لوحة النتائج</h2></div><button class="icon-button small" id="exportResult" type="button" title="نسخ النتائج">↗</button></div>
+              <div id="resultContent" class="result-content empty-result"><div class="empty-orbit"><span>∑</span><i></i><b></b></div><h3>نتيجتك ستظهر هنا</h3><p>شغّل الطريقة لتشاهد الحل، التقارب، وجدول التكرارات.</p></div>
+            </section>
+          </div>
+          <div class="workspace-footer"><span><span class="footer-dot"></span> الحسابات تتم محليًا داخل المتصفح</span><span>الدقة الافتراضية: 6 منازل عشرية</span><span>آخر تحديث: اليوم</span></div>
+        </section>
+
+        <section class="view" id="view-guide" hidden>
+          <div class="page-heading guide-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> خريطة المعرفة</div><h1>دليل الطرق <span class="heading-accent">/</span> من أين تبدأ؟</h1><p>مرجع سريع يساعدك على اختيار الطريقة الأنسب قبل تشغيل الحساب.</p></div></div>
+          <div class="guide-grid" id="guideGrid"></div>
+          <div class="guide-callout"><div class="callout-icon">◒</div><div><h3>قاعدة ذهبية</h3><p>لا توجد طريقة واحدة مثالية لكل مسألة. ابدأ بطبيعة المسألة، ثم راقب التقارب، ثم قارن النتيجة.</p></div><button class="primary-button" data-go-workspace type="button">جرّب الآن <span class="button-arrow">←</span></button></div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
